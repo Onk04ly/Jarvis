@@ -229,7 +229,7 @@ All config lives in `.env`. Key options:
 
 | Variable | Default | Description |
 |----------|---------|-------------|
-| `ANTHROPIC_API_KEY` | required | Claude Haiku for AI responses |
+| `GROQ_API_KEY` | required | Groq model for AI responses 
 | `ELEVENLABS_API_KEY` | required | Primary TTS voice |
 | `ELEVENLABS_VOICE_ID` | `JBFqnCBsd6RMkjVDRZzb` | George (British) voice |
 | `FISH_API_KEY` | optional | Fallback TTS |
@@ -278,7 +278,7 @@ All config lives in `.env`. Key options:
 ## Built With
 
 - [FastAPI](https://fastapi.tiangolo.com) — Python web framework
-- [Anthropic Claude](https://anthropic.com) — AI responses (Haiku model)
+- [Groq](https://groq.com) - AI responses
 - [ElevenLabs](https://elevenlabs.io) — British voice TTS
 - [Playwright](https://playwright.dev/python) — Browser automation
 - [Three.js](https://threejs.org) — Particle orb visualization
