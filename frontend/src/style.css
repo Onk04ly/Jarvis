@@ -1,0 +1,278 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  width: 100%; height: 100%;
+  overflow: hidden;
+  background: #050508;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  color: rgba(14, 165, 233, 0.7);
+}
+
+#orb-canvas {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  display: block;
+}
+
+#status-text {
+  position: fixed;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: rgba(14, 165, 233, 0.5);
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-weight: 300;
+  pointer-events: none;
+  transition: opacity 0.3s;
+  text-align: center;
+  max-width: 80vw;
+}
+
+#jarvis-label {
+  position: fixed;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: rgba(14, 165, 233, 0.2);
+  font-size: 10px;
+  letter-spacing: 4px;
+  font-weight: 400;
+  pointer-events: none;
+}
+
+#controls {
+  position: fixed;
+  top: 16px; right: 16px;
+  display: flex;
+  gap: 8px;
+  z-index: 20;
+}
+
+#controls button {
+  width: 36px; height: 36px;
+  display: flex; align-items: center; justify-content: center;
+  border: 1px solid rgba(14, 165, 233, 0.15);
+  border-radius: 8px;
+  background: rgba(14, 165, 233, 0.05);
+  color: rgba(14, 165, 233, 0.4);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+#controls button:hover {
+  background: rgba(14, 165, 233, 0.1);
+  border-color: rgba(14, 165, 233, 0.3);
+  color: rgba(14, 165, 233, 0.7);
+}
+
+#controls button.muted {
+  color: rgba(239, 68, 68, 0.6);
+  border-color: rgba(239, 68, 68, 0.2);
+}
+
+#menu-dropdown {
+  position: fixed;
+  top: 58px; right: 16px;
+  background: rgba(10, 10, 15, 0.95);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(14, 165, 233, 0.1);
+  border-radius: 8px;
+  overflow: hidden;
+  z-index: 30;
+  min-width: 160px;
+}
+
+#menu-dropdown button {
+  display: block;
+  width: 100%;
+  padding: 10px 16px;
+  background: none;
+  border: none;
+  color: rgba(14, 165, 233, 0.6);
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.15s;
+  letter-spacing: 0.5px;
+}
+
+#menu-dropdown button:hover {
+  background: rgba(14, 165, 233, 0.08);
+  color: rgba(14, 165, 233, 0.9);
+}
+
+#error-text {
+  position: fixed;
+  top: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: rgba(239, 68, 68, 0.7);
+  font-size: 12px;
+  text-align: center;
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+  letter-spacing: 0.5px;
+}
+
+#error-text.visible { opacity: 1; }
+
+/* Settings panel */
+#settings-panel {
+  position: fixed;
+  top: 0; right: -440px;
+  width: 420px; height: 100%;
+  background: rgba(8, 8, 14, 0.97);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border-left: 1px solid rgba(14, 165, 233, 0.1);
+  z-index: 50;
+  transition: right 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow-y: auto;
+  padding: 24px;
+}
+
+#settings-panel.open { right: 0; }
+
+#settings-panel h2 {
+  font-size: 14px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: rgba(14, 165, 233, 0.8);
+  margin-bottom: 24px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(14, 165, 233, 0.1);
+}
+
+#settings-panel h3 {
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(14, 165, 233, 0.4);
+  margin: 20px 0 10px;
+}
+
+#settings-panel label {
+  display: block;
+  font-size: 12px;
+  color: rgba(14, 165, 233, 0.5);
+  margin-bottom: 4px;
+  letter-spacing: 0.5px;
+}
+
+#settings-panel input[type="text"],
+#settings-panel input[type="password"] {
+  width: 100%;
+  background: rgba(14, 165, 233, 0.04);
+  border: 1px solid rgba(14, 165, 233, 0.15);
+  border-radius: 6px;
+  padding: 8px 12px;
+  color: rgba(14, 165, 233, 0.8);
+  font-size: 13px;
+  margin-bottom: 10px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+#settings-panel input:focus {
+  border-color: rgba(14, 165, 233, 0.4);
+}
+
+#settings-panel button.save-btn {
+  background: rgba(14, 165, 233, 0.12);
+  border: 1px solid rgba(14, 165, 233, 0.25);
+  border-radius: 6px;
+  color: rgba(14, 165, 233, 0.8);
+  font-size: 12px;
+  padding: 6px 14px;
+  cursor: pointer;
+  transition: all 0.2s;
+  margin-right: 6px;
+}
+
+#settings-panel button.save-btn:hover {
+  background: rgba(14, 165, 233, 0.2);
+  color: rgba(14, 165, 233, 1);
+}
+
+#settings-panel button.close-btn {
+  position: absolute;
+  top: 16px; right: 16px;
+  background: none;
+  border: none;
+  color: rgba(14, 165, 233, 0.4);
+  font-size: 18px;
+  cursor: pointer;
+  padding: 4px 8px;
+}
+
+.status-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+  font-size: 12px;
+  color: rgba(14, 165, 233, 0.5);
+}
+
+.status-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.dot-green { background: #22c55e; box-shadow: 0 0 6px #22c55e80; }
+.dot-red   { background: #ef4444; box-shadow: 0 0 6px #ef444480; }
+.dot-yellow{ background: #eab308; box-shadow: 0 0 6px #eab30880; }
+
+/* Audio unlock overlay */
+#unlock-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(5, 5, 8, 0.92);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  cursor: pointer;
+}
+
+#unlock-overlay h1 {
+  font-size: 14px;
+  letter-spacing: 4px;
+  color: rgba(14, 165, 233, 0.7);
+  margin-bottom: 12px;
+  text-transform: uppercase;
+}
+
+#unlock-overlay p {
+  font-size: 12px;
+  color: rgba(14, 165, 233, 0.35);
+  letter-spacing: 0.5px;
+}
+
+/* Toast */
+.toast {
+  position: fixed;
+  bottom: 80px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(14, 165, 233, 0.1);
+  border: 1px solid rgba(14, 165, 233, 0.2);
+  border-radius: 6px;
+  padding: 8px 16px;
+  font-size: 12px;
+  color: rgba(14, 165, 233, 0.7);
+  letter-spacing: 0.5px;
+  pointer-events: none;
+  animation: toastIn 0.3s ease, toastOut 0.3s ease 3.7s forwards;
+  z-index: 40;
+}
+
+@keyframes toastIn  { from { opacity: 0; transform: translateX(-50%) translateY(8px); } to { opacity: 1; transform: translateX(-50%) translateY(0); } }
+@keyframes toastOut { to   { opacity: 0; transform: translateX(-50%) translateY(-8px); } }
